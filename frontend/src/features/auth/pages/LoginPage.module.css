@@ -1,0 +1,62 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-surface);
+}
+
+.formArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-32);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 380px;
+  max-width: 100%;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.subheading {
+  color: var(--color-text-secondary);
+}
+
+.rememberRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.rememberRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-brand-primary);
+  cursor: pointer;
+}
+
+.error {
+  color: var(--color-status-danger);
+}
+
+.divider {
+  height: var(--border-width);
+  width: 100%;
+  background: var(--color-border-default);
+}
+
+.footer {
+  text-align: center;
+  color: var(--color-text-tertiary);
+}

@@ -19,3 +19,9 @@ spring:
 
 server:
   port: 8080
+
+# 로그인 단계 설계: Access 30분, Refresh 14일. 비밀키는 반드시 환경 변수 JWT_SECRET으로 덮어쓸 것 (운영 배포 시 필수).
+jwt:
+  secret: ${JWT_SECRET:ondam-local-dev-secret-key-do-not-use-in-production-32bytes+}
+  access-token-minutes: 30
+  refresh-token-days: 14

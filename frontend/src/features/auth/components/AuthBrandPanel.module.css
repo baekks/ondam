@@ -1,0 +1,71 @@
+.panel {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 640px;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: 64px 80px 56px;
+  background: var(--color-brand-primary);
+  overflow: hidden;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.logoText {
+  font: 600 20px/1.4 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--color-text-inverse);
+}
+
+.spacer {
+  flex: 1;
+  min-height: 0;
+}
+
+.headline {
+  font: 600 40px/1.4 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--color-text-inverse);
+}
+
+.description {
+  font: 400 14px/1.6 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-inverse);
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.chip {
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  /* Figma 전용 장식 효과(흰색 14% 반투명 유리 칩). tokens.css 팔레트에는 없는 일회성 값이라 그대로 둔다. */
+  background: rgba(255, 255, 255, 0.14);
+  font: 500 12px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+}
+
+.copyright {
+  font: 400 12px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-inverse);
+}
+
+@media (max-width: 1023px) {
+  .panel {
+    display: none;
+  }
+}

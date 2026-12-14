@@ -15,7 +15,12 @@
 - 프론트: React 19, TypeScript, Vite, CSS Modules + `src/styles/tokens.css`
 - 서버: Spring Boot 3.5 (Java 17), Spring Data JPA, Flyway, PostgreSQL 16
 - 로그인: Spring Security + JWT / 메신저·실시간 알림: Spring WebSocket + STOMP (Simple Broker)
-- 아직 안 넣은 것: Spring Security·JWT, React Router, TanStack Query, Zustand, Axios, @stomp/stompjs. 그 기능을 만드는 단계에서 추가한다
+- 아직 안 넣은 것: @stomp/stompjs. 메신저(12단계)를 만드는 단계에서 추가한다
+
+## Figma
+
+- Components·개발 스펙(2단계에서 씀): `3xytRjyE6C20HWh7kAGsJ2`, Components 보드 노드 `3:2`, 개발 스펙 프레임 노드 `99:26`
+- 화면 디자인(Screens, 3단계부터 씀): `uD0XQqaJGYHyZyCeomBZvh`, Screens 페이지 노드 `2:3`
 
 ## 폴더 구조
 
@@ -71,6 +76,13 @@ backend/src/main/java/com/ondam/
 
 ## 인증 (만들 때 따를 설계)
 
+- 그룹웨어 방식. 회원가입이 없다. 인사팀(ADMIN)이 사원번호와 초기 비밀번호로 계정을 만든다
+- 로그인은 사원번호 + 비밀번호: `POST /api/auth/login` 본문 `{ employeeNo, password, rememberMe }`
+- 새 계정은 `status`가 `INVITED`, `password_changed_at`이 `NULL`이다. `NULL`이면 첫 로그인 비밀번호 변경이 필요한 계정이다
+- 로그인 응답에 `passwordChangeRequired`를 넣는다. `true`면 화면은 `/password-change`(Figma 25)로만 보낸다
+- 비밀번호를 바꾸기 전에는 `PATCH /api/me/password`, `GET /api/me`, `/api/auth/refresh`, `/api/auth/logout` 말고 모든 API를 403 `AUTH_PASSWORD_CHANGE_REQUIRED`로 막는다. 바꾸면 `password_changed_at`을 채우고 `status`를 `ACTIVE`로 바꾼다
+- 비밀번호를 잊으면 인사팀이 `POST /api/admin/accounts/{id}/password-reset`으로 초기 비밀번호를 다시 정하고 `password_changed_at`을 `NULL`로 되돌린다
+- 초대 메일, 비밀번호 찾기 메일, `account_token`은 쓰지 않는다 (표는 V1에 있으니 그대로 둔다)
 - Access Token(JWT, 30분)은 프론트 메모리(Zustand), Refresh Token(14일)은 HttpOnly 쿠키(SameSite=Strict, Path=/api/auth)
 - 401이면 `/api/auth/refresh`를 한 번 호출 후 원래 요청 재시도. 앱 시작 시에도 refresh로 로그인 복원
 - JWT 내용: sub(직원 ID), role(ADMIN·TEAM_LEAD·MEMBER), deptId, exp. 비밀키는 환경 변수 JWT_SECRET
@@ -81,8 +93,8 @@ backend/src/main/java/com/ondam/
 ## 개발 순서 (한 단계씩, 끝날 때마다 동작하는 상태로 커밋)
 
 1. 프로젝트 세팅 — 완료 (/api/health)
-2. 공통 UI 부품: Button, Input, Badge, Avatar, StatCard, EmptyState, Sidebar, TopBar, AppLayout
-3. 인증: employee·department 엔티티, JWT 로그인·갱신·로그아웃, 로그인 화면, 라우트 가드, 역할별 샘플 계정 3개
+2. 공통 UI 부품: Button, Input, Badge, Avatar, StatCard, EmptyState, Sidebar, TopBar, AppLayout — 완료
+3. 인증: employee·department 엔티티, 사원번호 JWT 로그인·갱신·로그아웃, 01 로그인 화면, 25 첫 로그인 비밀번호 변경 화면, 라우트 가드, 역할별 샘플 계정 3개(V2 마이그레이션)
 4. 인사 → 5. 공지 → 6. 전자결재 → 7. 근태·연차 → 8. 대시보드 → 9. 회의실 예약 → 10. 비품 → 11. 일정
 12. 사내 메신저 → 13. 알림·검색·내 정보·권한 관리 → 14. 마무리(빈 화면·오류 화면, 배포, README)
 

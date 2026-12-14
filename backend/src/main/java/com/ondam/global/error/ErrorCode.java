@@ -7,7 +7,14 @@ public enum ErrorCode {
 
     INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력값을 확인해 주세요"),
     NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없어요"),
-    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "잠시 후 다시 시도해 주세요");
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "잠시 후 다시 시도해 주세요"),
+
+    AUTH_INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "사원번호 또는 비밀번호가 올바르지 않아요"),
+    AUTH_TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, "로그인이 만료됐어요. 다시 로그인해 주세요"),
+    AUTH_TOKEN_INVALID(HttpStatus.UNAUTHORIZED, "로그인이 필요해요"),
+    AUTH_ACCOUNT_LOCKED(HttpStatus.UNAUTHORIZED, "잠긴 계정이에요. 인사팀에 문의해 주세요"),
+    AUTH_PASSWORD_CHANGE_REQUIRED(HttpStatus.FORBIDDEN, "비밀번호를 먼저 바꿔야 해요"),
+    ACCESS_DENIED(HttpStatus.FORBIDDEN, "이 작업을 할 수 있는 권한이 없어요");
 
     private final HttpStatus status;
     private final String message;
