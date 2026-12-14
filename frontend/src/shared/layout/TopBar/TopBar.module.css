@@ -1,0 +1,111 @@
+.topbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  height: var(--topbar-height);
+  padding: 0 var(--space-32);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width) solid var(--color-border-default);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font: 600 20px/1.4 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aiButton {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 38px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--color-border-strong);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: 500 13px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+}
+
+.aiButton:hover {
+  background: var(--color-bg-subtle);
+}
+
+.shortcut {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+  font: 400 12px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+
+.search {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 280px;
+  height: 38px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-tertiary);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font: 400 14px/1.6 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.notifications {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.notifications:hover {
+  background: var(--color-bg-subtle);
+}
+
+.notificationDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-status-danger);
+  border: 2px solid var(--color-bg-canvas);
+}

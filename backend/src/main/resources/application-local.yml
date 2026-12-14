@@ -1,0 +1,9 @@
+# 로컬 개발용. docker-compose.yml의 PostgreSQL, 직접 설치한 PostgreSQL 모두 같은 접속 정보를 씁니다.
+# 다른 값을 쓰려면 SPRING_DATASOURCE_URL 같은 환경 변수로 덮어쓰면 됩니다.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ondam}
+    username: ${SPRING_DATASOURCE_USERNAME:ondam}
+    password: ${SPRING_DATASOURCE_PASSWORD:ondam}
+  jpa:
+    show-sql: false

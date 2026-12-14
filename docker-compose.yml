@@ -1,0 +1,25 @@
+# 로컬 개발용 PostgreSQL. 실행: docker compose up -d
+# 접속 정보는 backend/src/main/resources/application-local.yml과 같습니다.
+# PostgreSQL을 직접 설치해서 쓴다면 이 파일은 쓰지 않아도 됩니다 (README 참고).
+services:
+  postgres:
+    image: postgres:16
+    container_name: ondam-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ondam
+      POSTGRES_USER: ondam
+      POSTGRES_PASSWORD: ondam
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - ondam-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ondam -d ondam"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ondam-pgdata:

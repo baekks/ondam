@@ -1,0 +1,13 @@
+.avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 13px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+}

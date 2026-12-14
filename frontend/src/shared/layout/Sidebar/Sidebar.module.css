@@ -1,0 +1,143 @@
+.sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-28);
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  padding: var(--space-24) var(--space-16) var(--space-20);
+  background: var(--color-bg-sidebar);
+  border-right: var(--border-width) solid var(--color-border-default);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-left: var(--space-8);
+}
+
+.logoText {
+  font: 600 16px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-primary);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navItem {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  padding: 11px var(--space-12);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid transparent;
+  background: transparent;
+  color: var(--color-text-sidebar);
+  font: 400 14px/1.6 var(--font-sans);
+  letter-spacing: -0.005em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navItem:hover {
+  background: var(--color-bg-sidebar-active);
+}
+
+.navIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.active {
+  background: var(--color-bg-sidebar-active);
+  border-color: var(--color-border-default);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.active .navIcon {
+  color: var(--color-brand-primary);
+}
+
+.active:hover {
+  background: var(--color-bg-sidebar-active);
+}
+
+.unreadBadge {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--color-status-danger);
+  color: var(--color-text-inverse);
+  font: 500 12px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.profile {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-top: var(--border-width) solid var(--color-border-default);
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.whoName {
+  font: 500 13px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whoMeta {
+  font: 400 12px/1.5 var(--font-sans);
+  letter-spacing: -0.005em;
+  color: var(--color-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  color: var(--color-text-primary);
+}

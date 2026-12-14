@@ -1,0 +1,26 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+
+.success {
+  color: var(--color-status-success);
+}
+
+.warning {
+  color: var(--color-status-warning);
+}
+
+.danger {
+  color: var(--color-status-danger);
+}
+
+.info {
+  color: var(--color-brand-primary);
+}
+
+.neutral {
+  color: var(--color-text-secondary);
+}
