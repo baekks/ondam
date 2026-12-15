@@ -12,19 +12,19 @@
 
 - JDK 17 이상 (`java -version`으로 확인)
 - Node.js 20.19 이상 또는 22.12 이상 (`node -v`)
-- PostgreSQL 16: 아래 두 방법 중 **하나만** 쓰면 돼요. 둘 다 켜면 5432 포트가 겹쳐요.
+- PostgreSQL 16: 아래 두 방법 중 **하나만** 쓰면 돼요.
 
 ## 1. DB 띄우기
 
-접속 정보는 두 방법 모두 같아요: `localhost:5432`, DB `ondam`, 계정 `ondam`, 비밀번호 `ondam`.
-
-**방법 A. Docker Desktop이 있으면**
+**방법 A. Docker Desktop이 있으면** (접속 정보: `localhost:5433`, DB·계정·비밀번호 모두 `ondam`)
 
 ```bash
 docker compose up -d      # 끌 때는 docker compose down
 ```
 
-**방법 B. Homebrew로 직접 설치**
+호스트 포트를 5433으로 뒀어요. 맥에 PostgreSQL을 따로 설치해서 5432를 이미 쓰고 있는 경우가 많아서예요.
+
+**방법 B. Homebrew로 직접 설치** (접속 정보: `localhost:5432`, DB·계정·비밀번호 모두 `ondam`)
 
 ```bash
 brew install postgresql@16

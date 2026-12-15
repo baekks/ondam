@@ -5,7 +5,7 @@
 
 ## 실행
 
-- DB: `docker compose up -d` (또는 직접 설치한 PostgreSQL 16). 접속 정보 localhost:5432, DB·계정·비밀번호 모두 `ondam`
+- DB: `docker compose up -d`. 접속 정보 localhost:5433, DB·계정·비밀번호 모두 `ondam` (맥에 직접 설치한 PostgreSQL 16을 쓰면 보통 5432라 환경 변수로 접속 정보를 맞춘다)
 - 서버: `cd backend && ./gradlew bootRun` (8080), 테스트 `./gradlew test`
 - 화면: `cd frontend && npm run dev` (5173). `/api`, `/ws`는 Vite 프록시가 8080으로 넘긴다
 - 화면 확인: `npm run build`(타입 검사 포함), `npm run lint`(oxlint), `npm run format`(Prettier)

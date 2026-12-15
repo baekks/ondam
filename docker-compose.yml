@@ -1,6 +1,7 @@
 # 로컬 개발용 PostgreSQL. 실행: docker compose up -d
 # 접속 정보는 backend/src/main/resources/application-local.yml과 같습니다.
 # PostgreSQL을 직접 설치해서 쓴다면 이 파일은 쓰지 않아도 됩니다 (README 참고).
+# 호스트 포트를 5433으로 뒀습니다 — 맥에 직접 설치한 PostgreSQL이 기본 포트 5432를 쓰는 경우가 많아서 겹치지 않게 피했습니다.
 services:
   postgres:
     image: postgres:16
@@ -12,7 +13,7 @@ services:
       POSTGRES_PASSWORD: ondam
       TZ: UTC
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - ondam-pgdata:/var/lib/postgresql/data
     healthcheck:
