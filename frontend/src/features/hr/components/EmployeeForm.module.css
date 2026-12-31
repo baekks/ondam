@@ -1,0 +1,94 @@
+.form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-20) var(--space-28);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.secondary,
+.helper {
+  color: var(--color-text-secondary);
+}
+
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-20);
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+
+.photoBox {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+}
+
+.twoColumns,
+.threeColumns {
+  display: grid;
+  gap: 14px var(--space-16);
+}
+
+.twoColumns {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.threeColumns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.helper {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: var(--border-width) solid var(--color-border-default);
+}
+
+.error {
+  color: var(--color-status-danger);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}

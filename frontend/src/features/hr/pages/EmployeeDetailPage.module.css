@@ -1,0 +1,103 @@
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.link {
+  color: var(--color-brand-primary);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  padding: var(--space-24);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  color: var(--color-text-secondary);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-28);
+  border-bottom: var(--border-width) solid var(--color-border-default);
+}
+
+.tab {
+  margin-bottom: -1px;
+  padding: 0 0 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.tab[aria-current] {
+  border-bottom-color: var(--color-brand-primary);
+  color: var(--color-text-primary);
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+}
+
+.right {
+  flex-shrink: 0;
+  width: 340px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16) var(--space-24);
+  margin: 0;
+}
+
+.fields dd {
+  margin: var(--space-4) 0 0;
+}

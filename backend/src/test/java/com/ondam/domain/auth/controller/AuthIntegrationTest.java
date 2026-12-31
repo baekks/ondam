@@ -32,7 +32,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 /**
  * 로그인부터 토큰 갱신까지 실제 DB(Testcontainers)와 Spring Security 필터 체인을 모두 태워서 확인하는 테스트.
- * V2 seed 계정을 그대로 쓴다: E2020001(ADMIN), E2021002(TEAM_LEAD, 비밀번호 바꾼 상태), E2024007(MEMBER, 첫 로그인 상태).
+ * V2 seed 계정을 쓴다(번호는 V4에서 바뀐 새 형식): E20200001(ADMIN), E20210002(TEAM_LEAD, 비밀번호 바꾼 상태), E20240007(MEMBER, 첫 로그인 상태).
  * 테스트마다 트랜잭션을 롤백해서(@Transactional) 비밀번호 변경·토큰 교체 같은 상태 변화가 다른 테스트로 새지 않게 한다.
  */
 @Testcontainers
@@ -56,11 +56,11 @@ class AuthIntegrationTest {
 
     @Test
     void 로그인에_성공하면_accessToken과_refresh_쿠키를_받는다() throws Exception {
-        MvcResult result = mockMvc.perform(loginRequest("E2021002", SEED_PASSWORD, false))
+        MvcResult result = mockMvc.perform(loginRequest("E20210002", SEED_PASSWORD, false))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accessToken").isNotEmpty())
                 .andExpect(jsonPath("$.passwordChangeRequired").value(false))
-                .andExpect(jsonPath("$.employee.employeeNo").value("E2021002"))
+                .andExpect(jsonPath("$.employee.employeeNo").value("E20210002"))
                 .andReturn();
 
         Cookie cookie = result.getResponse().getCookie("refresh_token");
@@ -72,7 +72,7 @@ class AuthIntegrationTest {
 
     @Test
     void rememberMe가_true면_14일짜리_쿠키를_받는다() throws Exception {
-        MvcResult result = mockMvc.perform(loginRequest("E2021002", SEED_PASSWORD, true))
+        MvcResult result = mockMvc.perform(loginRequest("E20210002", SEED_PASSWORD, true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -82,7 +82,7 @@ class AuthIntegrationTest {
 
     @Test
     void 비밀번호가_틀리면_401_AUTH_INVALID_CREDENTIALS() throws Exception {
-        mockMvc.perform(loginRequest("E2021002", "wrong-password", false))
+        mockMvc.perform(loginRequest("E20210002", "wrong-password", false))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("AUTH_INVALID_CREDENTIALS"));
     }
@@ -96,7 +96,7 @@ class AuthIntegrationTest {
 
     @Test
     void TEAM_LEAD이_관리자_API를_부르면_403_ACCESS_DENIED() throws Exception {
-        String accessToken = login("E2021002", SEED_PASSWORD).get("accessToken").asText();
+        String accessToken = login("E20210002", SEED_PASSWORD).get("accessToken").asText();
 
         mockMvc.perform(post("/api/admin/accounts/1/password-reset")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken)
@@ -108,7 +108,7 @@ class AuthIntegrationTest {
 
     @Test
     void 첫_로그인_계정은_me와_password만_되고_나머지는_403_그리고_비밀번호를_바꾸면_풀린다() throws Exception {
-        JsonNode loginBody = login("E2024007", SEED_PASSWORD);
+        JsonNode loginBody = login("E20240007", SEED_PASSWORD);
         assertThat(loginBody.get("passwordChangeRequired").asBoolean()).isTrue();
         String accessToken = loginBody.get("accessToken").asText();
         String auth = "Bearer " + accessToken;
@@ -121,7 +121,7 @@ class AuthIntegrationTest {
         // 2) GET /api/me는 예외라서 그대로 된다
         mockMvc.perform(get("/api/me").header(HttpHeaders.AUTHORIZATION, auth))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.employeeNo").value("E2024007"));
+                .andExpect(jsonPath("$.employeeNo").value("E20240007"));
 
         // 3) 비밀번호를 바꾼다 (PATCH /api/me/password도 예외라서 이 토큰으로 호출할 수 있다)
         mockMvc.perform(patch("/api/me/password")
@@ -136,24 +136,24 @@ class AuthIntegrationTest {
                 .andExpect(status().isOk());
 
         // 5) 새 비밀번호로 다시 로그인하면 passwordChangeRequired가 false다
-        JsonNode secondLogin = login("E2024007", "NewPass1234!");
+        JsonNode secondLogin = login("E20240007", "NewPass1234!");
         assertThat(secondLogin.get("passwordChangeRequired").asBoolean()).isFalse();
     }
 
     @Test
     void 인사팀이_비밀번호를_초기화하면_다시_첫_로그인_상태가_된다() throws Exception {
         // 먼저 본인이 비밀번호를 바꿔서 ACTIVE로 만들어 둔다
-        JsonNode firstLogin = login("E2024007", SEED_PASSWORD);
+        JsonNode firstLogin = login("E20240007", SEED_PASSWORD);
         mockMvc.perform(patch("/api/me/password")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + firstLogin.get("accessToken").asText())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(
                                 Map.of("currentPassword", SEED_PASSWORD, "newPassword", "Changed1234!"))))
                 .andExpect(status().isNoContent());
-        JsonNode activeEmployee = login("E2024007", "Changed1234!").get("employee");
+        JsonNode activeEmployee = login("E20240007", "Changed1234!").get("employee");
         long employeeId = activeEmployee.get("id").asLong();
 
-        String adminToken = login("E2020001", SEED_PASSWORD).get("accessToken").asText();
+        String adminToken = login("E20200001", SEED_PASSWORD).get("accessToken").asText();
 
         mockMvc.perform(post("/api/admin/accounts/" + employeeId + "/password-reset")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken)
@@ -161,13 +161,13 @@ class AuthIntegrationTest {
                         .content(objectMapper.writeValueAsString(Map.of("newPassword", "Reset1234!"))))
                 .andExpect(status().isNoContent());
 
-        JsonNode afterReset = login("E2024007", "Reset1234!");
+        JsonNode afterReset = login("E20240007", "Reset1234!");
         assertThat(afterReset.get("passwordChangeRequired").asBoolean()).isTrue();
     }
 
     @Test
     void refresh는_토큰을_교체하고_예전_쿠키는_더_이상_못_쓴다() throws Exception {
-        MvcResult loginResult = mockMvc.perform(loginRequest("E2021002", SEED_PASSWORD, true)).andReturn();
+        MvcResult loginResult = mockMvc.perform(loginRequest("E20210002", SEED_PASSWORD, true)).andReturn();
         Cookie oldCookie = loginResult.getResponse().getCookie("refresh_token");
 
         MvcResult refreshResult = mockMvc.perform(post("/api/auth/refresh").cookie(oldCookie))
@@ -189,7 +189,7 @@ class AuthIntegrationTest {
 
     @Test
     void 로그아웃하면_refresh_쿠키가_무효화된다() throws Exception {
-        MvcResult loginResult = mockMvc.perform(loginRequest("E2021002", SEED_PASSWORD, false)).andReturn();
+        MvcResult loginResult = mockMvc.perform(loginRequest("E20210002", SEED_PASSWORD, false)).andReturn();
         Cookie cookie = loginResult.getResponse().getCookie("refresh_token");
 
         mockMvc.perform(post("/api/auth/logout").cookie(cookie)).andExpect(status().isNoContent());
