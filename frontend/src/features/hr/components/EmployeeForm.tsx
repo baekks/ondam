@@ -15,7 +15,7 @@ type EmployeeFormProps = {
   values: EmployeeFormValues
   onChange: (values: EmployeeFormValues) => void
   onSubmit: () => void
-  /** 수정할 때만 넘긴다. 있으면 사원번호를 잠그고 초기 비밀번호·역할 칸을 숨긴다. */
+  /** 수정할 때만 넘긴다. 있으면 정해진 사원번호를 보여 주고 초기 비밀번호·역할 칸을 숨긴다. */
   employee?: EmployeeDetail
   error?: string | null
   actions: ReactNode
@@ -89,13 +89,10 @@ export function EmployeeForm({
         <div className={styles.twoColumns}>
           <Input label="이름" {...bind('name')} maxLength={30} required />
           <Input
-            label="사원번호"
-            placeholder="예: E2027001"
-            {...bind('employeeNo')}
-            maxLength={20}
-            autoComplete="off"
-            disabled={employee !== undefined}
-            required
+            label={employee ? '사원번호' : '사원번호 (자동)'}
+            placeholder="저장하면 자동으로 정해져요"
+            value={employee?.employeeNo ?? ''}
+            disabled
           />
           <Input
             label="회사 이메일"

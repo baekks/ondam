@@ -41,6 +41,7 @@ public class PersonnelService {
     private final DepartmentRepository departmentRepository;
     private final PersonnelHistoryRepository personnelHistoryRepository;
     private final DepartmentService departmentService;
+    private final EmployeeNoService employeeNoService;
     private final PasswordEncoder passwordEncoder;
 
     public PersonnelService(
@@ -48,11 +49,13 @@ public class PersonnelService {
             DepartmentRepository departmentRepository,
             PersonnelHistoryRepository personnelHistoryRepository,
             DepartmentService departmentService,
+            EmployeeNoService employeeNoService,
             PasswordEncoder passwordEncoder) {
         this.employeeRepository = employeeRepository;
         this.departmentRepository = departmentRepository;
         this.personnelHistoryRepository = personnelHistoryRepository;
         this.departmentService = departmentService;
+        this.employeeNoService = employeeNoService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -85,22 +88,20 @@ public class PersonnelService {
 
     @Transactional
     public EmployeeDetailResponse create(CreateEmployeeRequest request) {
-        String employeeNo = request.employeeNo().strip();
         String email = normalizeEmail(request.email());
-
-        if (employeeRepository.existsByEmployeeNo(employeeNo)) {
-            throw new BusinessException(ErrorCode.EMPLOYEE_NO_DUPLICATED);
-        }
         if (employeeRepository.existsByEmail(email)) {
             throw new BusinessException(ErrorCode.EMAIL_DUPLICATED);
         }
 
+        String passwordHash = passwordEncoder.encode(request.initialPassword());
+        Department department = getDepartment(request.deptId());
+
         Employee employee = Employee.invite(
-                employeeNo,
+                employeeNoService.issue(request.hireDate().getYear()),
                 request.name().strip(),
                 email,
-                passwordEncoder.encode(request.initialPassword()),
-                getDepartment(request.deptId()),
+                passwordHash,
+                department,
                 request.position().strip(),
                 request.role(),
                 request.employmentType(),
@@ -208,9 +209,6 @@ public class PersonnelService {
             employeeRepository.saveAndFlush(employee);
         } catch (DataIntegrityViolationException e) {
             String cause = String.valueOf(e.getMostSpecificCause().getMessage());
-            if (cause.contains("employee_employee_no_key")) {
-                throw new BusinessException(ErrorCode.EMPLOYEE_NO_DUPLICATED);
-            }
             if (cause.contains("employee_email_key")) {
                 throw new BusinessException(ErrorCode.EMAIL_DUPLICATED);
             }

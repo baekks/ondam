@@ -23,6 +23,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -43,9 +44,9 @@ class EmployeeIntegrationTest {
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
 
     private static final String SEED_PASSWORD = "ondam1234!";
-    private static final String ADMIN = "E2020001";
-    private static final String TEAM_LEAD = "E2021002";
-    private static final String MEMBER = "E2024002";
+    private static final String ADMIN = "E20200001";
+    private static final String TEAM_LEAD = "E20210002";
+    private static final String MEMBER = "E20240002";
 
     @Autowired
     MockMvc mockMvc;
@@ -56,11 +57,14 @@ class EmployeeIntegrationTest {
     @Autowired
     EmployeeRepository employeeRepository;
 
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
     @Test
     void ADMIN이_직원을_추가하면_INVITED_계정과_입사_이력이_생긴다() throws Exception {
         send(post("/api/employees"), ADMIN, newEmployee())
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.employeeNo").value("E2027001"))
+                .andExpect(jsonPath("$.employeeNo").value("E20270001"))
                 .andExpect(jsonPath("$.email").value("seoyeon.park@ondam.test"))
                 .andExpect(jsonPath("$.status").value("INVITED"))
                 .andExpect(jsonPath("$.personnelHistory", hasSize(1)))
@@ -70,7 +74,7 @@ class EmployeeIntegrationTest {
                 .andExpect(jsonPath("$.leaveBalances", hasSize(0)))
                 .andExpect(jsonPath("$.assets", hasSize(0)));
 
-        Employee saved = employeeRepository.findByEmployeeNo("E2027001").orElseThrow();
+        Employee saved = employeeRepository.findByEmployeeNo("E20270001").orElseThrow();
         assertThat(saved.getStatus()).isEqualTo(EmployeeStatus.INVITED);
         assertThat(saved.getPasswordChangedAt()).isNull();
         assertThat(saved.getPasswordHash()).isNotEqualTo("Ondam2027!");
@@ -80,17 +84,55 @@ class EmployeeIntegrationTest {
     void 새로_추가한_계정으로_로그인하면_passwordChangeRequired가_true다() throws Exception {
         send(post("/api/employees"), ADMIN, newEmployee()).andExpect(status().isCreated());
 
-        assertThat(login("E2027001", "Ondam2027!").get("passwordChangeRequired").asBoolean()).isTrue();
+        assertThat(login("E20270001", "Ondam2027!").get("passwordChangeRequired").asBoolean()).isTrue();
     }
 
     @Test
-    void 사원번호가_겹치면_409() throws Exception {
-        Map<String, Object> body = newEmployee();
-        body.put("employeeNo", MEMBER);
+    void 같은_해에_두_명을_추가하면_순번이_1_늘어난다() throws Exception {
+        expectCreatedNo(newEmployee("first@ondam.test", "2027-01-04"), "E20270001");
+        expectCreatedNo(newEmployee("second@ondam.test", "2027-12-31"), "E20270002");
+    }
 
-        send(post("/api/employees"), ADMIN, body)
+    @Test
+    void 연도가_다르면_각자_0001부터_매긴다() throws Exception {
+        expectCreatedNo(newEmployee("a@ondam.test", "2027-01-04"), "E20270001");
+        expectCreatedNo(newEmployee("b@ondam.test", "2028-01-03"), "E20280001");
+        expectCreatedNo(newEmployee("c@ondam.test", "2027-02-01"), "E20270002");
+    }
+
+    @Test
+    void 직원이_이미_있는_해는_마지막_순번_다음부터_매긴다() throws Exception {
+        expectCreatedNo(newEmployee("next@ondam.test", "2024-12-02"), "E20240008");
+    }
+
+    @Test
+    void 요청에_사원번호를_넣어도_무시한다() throws Exception {
+        Map<String, Object> body = newEmployee();
+        body.put("employeeNo", "E20279999");
+
+        expectCreatedNo(body, "E20270001");
+    }
+
+    @Test
+    void 한_해_순번은_9999까지만_쓰고_넘으면_409() throws Exception {
+        jdbcTemplate.update("INSERT INTO employee_no_sequence (year, last_seq) VALUES (2027, 9998)");
+
+        expectCreatedNo(newEmployee("last@ondam.test", "2027-01-04"), "E20279999");
+        send(post("/api/employees"), ADMIN, newEmployee("over@ondam.test", "2027-01-04"))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.code").value("EMPLOYEE_NO_DUPLICATED"));
+                .andExpect(jsonPath("$.code").value("EMPLOYEE_NO_EXHAUSTED"));
+    }
+
+    @Test
+    void 기존_샘플_번호가_새_형식으로_바뀌고_연도별_마지막_순번이_채워진다() {
+        assertThat(jdbcTemplate.queryForList("SELECT employee_no FROM employee ORDER BY employee_no", String.class))
+                .containsExactly(
+                        "E20180001", "E20190004", "E20200001", "E20200010", "E20210002", "E20210005", "E20220003",
+                        "E20220008", "E20230002", "E20240002", "E20240007", "E20250003", "E20260001");
+        assertThat(jdbcTemplate.queryForList(
+                        "SELECT year || ':' || last_seq FROM employee_no_sequence ORDER BY year", String.class))
+                .containsExactly(
+                        "2018:1", "2019:4", "2020:10", "2021:5", "2022:8", "2023:2", "2024:7", "2025:3", "2026:1");
     }
 
     @Test
@@ -113,7 +155,7 @@ class EmployeeIntegrationTest {
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value("ACCESS_DENIED"));
         }
-        assertThat(employeeRepository.existsByEmployeeNo("E2027001")).isFalse();
+        assertThat(employeeRepository.findByEmployeeNo("E20270001")).isEmpty();
     }
 
     @Test
@@ -128,7 +170,7 @@ class EmployeeIntegrationTest {
 
     @Test
     void 부서와_직급을_바꾸면_이력이_남고_같은_값이면_안_남는다() throws Exception {
-        String url = "/api/employees/" + idOf("E2025003");
+        String url = "/api/employees/" + idOf("E20250003");
         Map<String, Object> change = Map.of("deptId", deptIdOf(MEMBER), "position", "선임");
 
         send(patch(url), ADMIN, change)
@@ -196,7 +238,7 @@ class EmployeeIntegrationTest {
     void 퇴사자는_인원_수와_기본_목록에서_빠진다() throws Exception {
         String token = token(MEMBER);
         // 퇴사 처리 기능은 아직 없어서 상태를 직접 바꿔 둔다.
-        Employee resigned = employeeRepository.findByEmployeeNo("E2026001").orElseThrow();
+        Employee resigned = employeeRepository.findByEmployeeNo("E20260001").orElseThrow();
         org.springframework.test.util.ReflectionTestUtils.setField(resigned, "status", EmployeeStatus.RESIGNED);
         employeeRepository.saveAndFlush(resigned);
 
@@ -212,9 +254,21 @@ class EmployeeIntegrationTest {
                 .andExpect(jsonPath("$.departments", hasSize(3)));
     }
 
+    private void expectCreatedNo(Map<String, Object> body, String employeeNo) throws Exception {
+        send(post("/api/employees"), ADMIN, body)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.employeeNo").value(employeeNo));
+    }
+
+    private Map<String, Object> newEmployee(String email, String hireDate) {
+        Map<String, Object> body = newEmployee();
+        body.put("email", email);
+        body.put("hireDate", hireDate);
+        return body;
+    }
+
     private Map<String, Object> newEmployee() {
         Map<String, Object> body = new HashMap<>();
-        body.put("employeeNo", "E2027001");
         body.put("name", "박서연");
         body.put("email", "Seoyeon.Park@ondam.test");
         body.put("deptId", deptIdOf(MEMBER));

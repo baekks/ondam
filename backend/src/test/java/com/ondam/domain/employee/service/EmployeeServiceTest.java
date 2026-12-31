@@ -101,7 +101,7 @@ class EmployeeServiceTest {
     @Test
     void getMe는_요약_정보를_돌려준다() {
         given(employee.getId()).willReturn(1L);
-        given(employee.getEmployeeNo()).willReturn("E2024007");
+        given(employee.getEmployeeNo()).willReturn("E20240007");
         given(employee.getName()).willReturn("김서연");
         given(employee.getRole()).willReturn(com.ondam.domain.employee.entity.EmployeeRole.MEMBER);
         given(employee.getPosition()).willReturn("사원");
@@ -110,7 +110,7 @@ class EmployeeServiceTest {
 
         var summary = employeeService.getMe(1L);
 
-        assertThat(summary.employeeNo()).isEqualTo("E2024007");
+        assertThat(summary.employeeNo()).isEqualTo("E20240007");
         assertThat(summary.passwordChangeRequired()).isTrue();
     }
 }

@@ -66,7 +66,7 @@ backend/src/main/java/com/ondam/
 - 테이블은 Flyway만 만든다 (`ddl-auto: validate`). 엔티티는 기존 테이블에 맞춰 쓴다
 - 이미 적용된 `V1__init_schema.sql`은 고치지 않는다. 바꿀 때는 `V2__설명.sql`처럼 새 파일을 추가한다
 - 테이블·컬럼은 snake_case, 기본 키는 BIGINT IDENTITY, 시간은 timestamptz(UTC) → Java는 Instant
-- 테이블 31개. 직원 테이블 이름은 `employee` (user 아님)
+- 테이블 32개 (V1의 31개 + V4의 `employee_no_sequence`). 직원 테이블 이름은 `employee` (user 아님)
 
 ## API 공통 규칙
 
@@ -78,6 +78,8 @@ backend/src/main/java/com/ondam/
 ## 인증 (만들 때 따를 설계)
 
 - 그룹웨어 방식. 회원가입이 없다. 인사팀(ADMIN)이 사원번호와 초기 비밀번호로 계정을 만든다
+- 사원번호는 서버가 정한다: E + 입사 연도 4자리 + 그 해 순번 4자리 (예: `E20270001`, 한 해 최대 9,999명). `POST /api/employees`는 사원번호를 받지 않고 응답의 `employeeNo`로 돌려준다
+- 샘플 계정(비밀번호 `ondam1234!`): `E20200001`(ADMIN), `E20210002`(TEAM_LEAD), `E20240007`(MEMBER, 첫 로그인 상태)
 - 로그인은 사원번호 + 비밀번호: `POST /api/auth/login` 본문 `{ employeeNo, password, rememberMe }`
 - 새 계정은 `status`가 `INVITED`, `password_changed_at`이 `NULL`이다. `NULL`이면 첫 로그인 비밀번호 변경이 필요한 계정이다
 - 로그인 응답에 `passwordChangeRequired`를 넣는다. `true`면 화면은 `/password-change`(Figma 25)로만 보낸다

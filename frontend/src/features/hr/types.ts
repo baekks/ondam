@@ -68,8 +68,8 @@ export type EmployeeListParams = {
   page: number
 }
 
+/** 사원번호는 서버가 정해서 응답(EmployeeDetail)에 담아 준다. */
 export type CreateEmployeeRequest = {
-  employeeNo: string
   name: string
   email: string
   deptId: number

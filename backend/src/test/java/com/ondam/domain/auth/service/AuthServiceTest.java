@@ -54,19 +54,19 @@ class AuthServiceTest {
     @Test
     void 로그인에_성공하면_access_token과_내_정보를_돌려준다() {
         given(employee.getId()).willReturn(1L);
-        given(employee.getEmployeeNo()).willReturn("E2021002");
+        given(employee.getEmployeeNo()).willReturn("E20210002");
         given(employee.getName()).willReturn("이도현");
         given(employee.getRole()).willReturn(EmployeeRole.TEAM_LEAD);
         given(employee.getPosition()).willReturn("팀장");
         given(employee.getDepartment()).willReturn(null);
-        given(employeeRepository.findByEmployeeNo("E2021002")).willReturn(Optional.of(employee));
+        given(employeeRepository.findByEmployeeNo("E20210002")).willReturn(Optional.of(employee));
         given(employee.isLoginBlocked()).willReturn(false);
         given(employee.getPasswordHash()).willReturn("hashed");
         given(passwordEncoder.matches("ondam1234!", "hashed")).willReturn(true);
         given(employee.requiresPasswordChange()).willReturn(false);
         given(jwtProvider.generateAccessToken(employee)).willReturn("access-token");
 
-        AuthService.LoginResult result = authService.login(new LoginRequest("E2021002", "ondam1234!", false));
+        AuthService.LoginResult result = authService.login(new LoginRequest("E20210002", "ondam1234!", false));
 
         assertThat(result.accessToken()).isEqualTo("access-token");
         assertThat(result.employee().passwordChangeRequired()).isFalse();
@@ -76,12 +76,12 @@ class AuthServiceTest {
 
     @Test
     void 비밀번호가_틀리면_AUTH_INVALID_CREDENTIALS를_던진다() {
-        given(employeeRepository.findByEmployeeNo("E2021002")).willReturn(Optional.of(employee));
+        given(employeeRepository.findByEmployeeNo("E20210002")).willReturn(Optional.of(employee));
         given(employee.isLoginBlocked()).willReturn(false);
         given(employee.getPasswordHash()).willReturn("hashed");
         given(passwordEncoder.matches("wrong", "hashed")).willReturn(false);
 
-        assertThatThrownBy(() -> authService.login(new LoginRequest("E2021002", "wrong", false)))
+        assertThatThrownBy(() -> authService.login(new LoginRequest("E20210002", "wrong", false)))
                 .isInstanceOf(BusinessException.class)
                 .extracting(e -> ((BusinessException) e).getErrorCode())
                 .isEqualTo(ErrorCode.AUTH_INVALID_CREDENTIALS);
@@ -89,9 +89,9 @@ class AuthServiceTest {
 
     @Test
     void 없는_사번이면_AUTH_INVALID_CREDENTIALS를_던진다() {
-        given(employeeRepository.findByEmployeeNo("E0000000")).willReturn(Optional.empty());
+        given(employeeRepository.findByEmployeeNo("E00000000")).willReturn(Optional.empty());
 
-        assertThatThrownBy(() -> authService.login(new LoginRequest("E0000000", "ondam1234!", false)))
+        assertThatThrownBy(() -> authService.login(new LoginRequest("E00000000", "ondam1234!", false)))
                 .isInstanceOf(BusinessException.class)
                 .extracting(e -> ((BusinessException) e).getErrorCode())
                 .isEqualTo(ErrorCode.AUTH_INVALID_CREDENTIALS);
@@ -99,10 +99,10 @@ class AuthServiceTest {
 
     @Test
     void 잠긴_계정이면_AUTH_ACCOUNT_LOCKED를_던진다() {
-        given(employeeRepository.findByEmployeeNo("E2021002")).willReturn(Optional.of(employee));
+        given(employeeRepository.findByEmployeeNo("E20210002")).willReturn(Optional.of(employee));
         given(employee.isLoginBlocked()).willReturn(true);
 
-        assertThatThrownBy(() -> authService.login(new LoginRequest("E2021002", "ondam1234!", false)))
+        assertThatThrownBy(() -> authService.login(new LoginRequest("E20210002", "ondam1234!", false)))
                 .isInstanceOf(BusinessException.class)
                 .extracting(e -> ((BusinessException) e).getErrorCode())
                 .isEqualTo(ErrorCode.AUTH_ACCOUNT_LOCKED);

@@ -8,7 +8,6 @@ import type {
 
 /** 입력 칸의 값은 모두 글자다. 고르지 않은 칸은 빈 글자. */
 export type EmployeeFormValues = {
-  employeeNo: string
   name: string
   email: string
   phone: string
@@ -25,7 +24,6 @@ export type EmployeeFormValues = {
 }
 
 export const EMPTY_FORM: EmployeeFormValues = {
-  employeeNo: '',
   name: '',
   email: '',
   phone: '',
@@ -43,7 +41,6 @@ export const EMPTY_FORM: EmployeeFormValues = {
 
 export function fromEmployee(employee: EmployeeDetail): EmployeeFormValues {
   return {
-    employeeNo: employee.employeeNo,
     name: employee.name,
     email: employee.email,
     phone: employee.phone ?? '',
@@ -62,7 +59,6 @@ export function fromEmployee(employee: EmployeeDetail): EmployeeFormValues {
 
 export function toCreateRequest(values: EmployeeFormValues): CreateEmployeeRequest {
   return {
-    employeeNo: values.employeeNo,
     name: values.name,
     email: values.email,
     deptId: Number(values.deptId),

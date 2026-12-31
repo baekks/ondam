@@ -43,7 +43,7 @@ export default function LoginPage() {
 
           <Input
             label="사원번호"
-            placeholder="예: E2024007"
+            placeholder="예: E20240007"
             value={employeeNo}
             onChange={(e) => setEmployeeNo(e.target.value)}
             autoComplete="username"

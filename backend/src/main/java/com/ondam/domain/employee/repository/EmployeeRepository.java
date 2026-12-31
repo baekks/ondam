@@ -17,8 +17,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     boolean existsByIdAndPasswordChangedAtIsNull(Long id);
 
-    boolean existsByEmployeeNo(String employeeNo);
-
     boolean existsByEmail(String email);
 
     /** status를 안 주면 퇴사자를 뺀 전체. keyword는 LIKE 특수 문자를 \\로 막아서 넘긴다(없으면 빈 글자). */

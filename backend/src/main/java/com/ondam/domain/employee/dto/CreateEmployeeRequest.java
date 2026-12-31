@@ -9,9 +9,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
-/** POST /api/employees 요청. managerId부터는 비워도 된다. */
+/** POST /api/employees 요청. 사원번호는 서버가 정하므로 받지 않는다. managerId부터는 비워도 된다. */
 public record CreateEmployeeRequest(
-        @NotBlank @Size(max = 20) String employeeNo,
         @NotBlank @Size(max = 30) String name,
         @NotBlank @Email @Size(max = 100) String email,
         @NotNull Long deptId,

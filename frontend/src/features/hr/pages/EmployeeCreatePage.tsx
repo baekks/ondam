@@ -103,7 +103,7 @@ export default function EmployeeCreatePage() {
       <div className={styles.body}>
         <EmployeeForm
           title="직원 추가"
-          description="저장하면 사원번호와 초기 비밀번호로 계정이 만들어져요."
+          description="저장하면 사원번호가 자동으로 정해지고 계정이 만들어져요."
           values={values}
           onChange={setValues}
           onSubmit={handleSubmit}
