@@ -3,6 +3,7 @@ package com.ondam.global.error;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -32,6 +33,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(NoResourceFoundException e) {
         return ResponseEntity.status(ErrorCode.NOT_FOUND.getStatus()).body(ErrorResponse.of(ErrorCode.NOT_FOUND));
+    }
+
+    /** @PreAuthorize가 막으면 Spring Security 6.3+에서는 AuthorizationDeniedException(AccessDeniedException의 하위 타입)을 던진다. */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException e) {
+        return ResponseEntity.status(ErrorCode.ACCESS_DENIED.getStatus()).body(ErrorResponse.of(ErrorCode.ACCESS_DENIED));
     }
 
     @ExceptionHandler(Exception.class)
