@@ -1,0 +1,15 @@
+.breadcrumb,
+.parent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.parent,
+.separator {
+  color: var(--color-text-tertiary);
+}
+
+.parent:hover {
+  color: var(--color-text-primary);
+}

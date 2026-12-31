@@ -30,6 +30,7 @@ frontend/src/
 ├─ styles/       tokens.css(Figma 그대로, 수정 금지), global.css
 ├─ shared/       api/client.ts, ws/stomp.ts, ui/(Button, Input, Badge, Avatar, StatCard, EmptyState, Icon),
 │                layout/(Sidebar, TopBar, AppLayout, MobileTabBar), hooks/, utils/
+│                platform/(브라우저 전용 처리: localStorage 등은 여기에만 둔다. 나중에 PC·모바일 앱으로 감쌀 때 바꿀 곳)
 ├─ stores/       authStore.ts (Zustand: 토큰, 내 정보)
 └─ features/     auth, dashboard, hr, reservation, supplies, schedule, messenger, approval,
                  notice, notification, search, mypage

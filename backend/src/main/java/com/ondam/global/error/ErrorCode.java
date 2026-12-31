@@ -14,7 +14,12 @@ public enum ErrorCode {
     AUTH_TOKEN_INVALID(HttpStatus.UNAUTHORIZED, "로그인이 필요해요"),
     AUTH_ACCOUNT_LOCKED(HttpStatus.UNAUTHORIZED, "잠긴 계정이에요. 인사팀에 문의해 주세요"),
     AUTH_PASSWORD_CHANGE_REQUIRED(HttpStatus.FORBIDDEN, "비밀번호를 먼저 바꿔야 해요"),
-    ACCESS_DENIED(HttpStatus.FORBIDDEN, "이 작업을 할 수 있는 권한이 없어요");
+    ACCESS_DENIED(HttpStatus.FORBIDDEN, "이 작업을 할 수 있는 권한이 없어요"),
+
+    EMPLOYEE_NOT_FOUND(HttpStatus.NOT_FOUND, "직원을 찾을 수 없어요"),
+    DEPARTMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "부서를 찾을 수 없어요"),
+    EMPLOYEE_NO_DUPLICATED(HttpStatus.CONFLICT, "이미 쓰고 있는 사원번호예요"),
+    EMAIL_DUPLICATED(HttpStatus.CONFLICT, "이미 쓰고 있는 이메일이에요");
 
     private final HttpStatus status;
     private final String message;

@@ -89,13 +89,13 @@ class EmployeeServiceTest {
     }
 
     @Test
-    void 없는_직원이면_NOT_FOUND() {
+    void 없는_직원이면_EMPLOYEE_NOT_FOUND() {
         given(employeeRepository.findById(2L)).willReturn(Optional.empty());
 
         assertThatThrownBy(() -> employeeService.getMe(2L))
                 .isInstanceOf(BusinessException.class)
                 .extracting(e -> ((BusinessException) e).getErrorCode())
-                .isEqualTo(ErrorCode.NOT_FOUND);
+                .isEqualTo(ErrorCode.EMPLOYEE_NOT_FOUND);
     }
 
     @Test

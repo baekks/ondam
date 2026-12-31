@@ -19,6 +19,9 @@ public class Department extends BaseTimeEntity {
     @Column(nullable = false, length = 50)
     private String name;
 
+    @Column(name = "sort_order", nullable = false)
+    private int sortOrder;
+
     protected Department() {
     }
 

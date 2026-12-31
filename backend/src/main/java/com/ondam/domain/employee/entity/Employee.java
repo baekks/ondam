@@ -43,12 +43,23 @@ public class Employee extends BaseTimeEntity {
     @JoinColumn(name = "dept_id")
     private Department department;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "manager_id")
+    private Employee manager;
+
     @Column(nullable = false, length = 20)
     private String position;
+
+    @Column(name = "job_duty", length = 100)
+    private String jobDuty;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EmployeeRole role;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "employment_type", nullable = false, length = 20)
+    private EmploymentType employmentType;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -57,6 +68,15 @@ public class Employee extends BaseTimeEntity {
     @Column(name = "hire_date", nullable = false)
     private LocalDate hireDate;
 
+    @Column(length = 20)
+    private String phone;
+
+    @Column(length = 10)
+    private String extension;
+
+    @Column(name = "work_location", length = 50)
+    private String workLocation;
+
     @Column(name = "password_changed_at")
     private Instant passwordChangedAt;
 
@@ -64,6 +84,77 @@ public class Employee extends BaseTimeEntity {
     private Instant lastLoginAt;
 
     protected Employee() {
+    }
+
+    private Employee(
+            String employeeNo, String name, String email, String passwordHash, Department department, String position,
+            EmployeeRole role, EmploymentType employmentType, LocalDate hireDate) {
+        this.employeeNo = employeeNo;
+        this.name = name;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.department = department;
+        this.position = position;
+        this.role = role;
+        this.employmentType = employmentType;
+        this.hireDate = hireDate;
+        this.status = EmployeeStatus.INVITED;
+    }
+
+    /** 인사팀이 새 계정을 만든다. INVITED이고 password_changed_at이 NULL이라 첫 로그인 때 비밀번호를 바꿔야 한다. */
+    public static Employee invite(
+            String employeeNo, String name, String email, String passwordHash, Department department, String position,
+            EmployeeRole role, EmploymentType employmentType, LocalDate hireDate) {
+        return new Employee(
+                employeeNo, name, email, passwordHash, department, position, role, employmentType, hireDate);
+    }
+
+    public void rename(String name) {
+        this.name = name;
+    }
+
+    public void changeEmail(String email) {
+        this.email = email;
+    }
+
+    public void moveTo(Department department) {
+        this.department = department;
+    }
+
+    public void changePosition(String position) {
+        this.position = position;
+    }
+
+    public void changeEmploymentType(EmploymentType employmentType) {
+        this.employmentType = employmentType;
+    }
+
+    public void correctHireDate(LocalDate hireDate) {
+        this.hireDate = hireDate;
+    }
+
+    public void assignManager(Employee manager) {
+        this.manager = manager;
+    }
+
+    public void removeManager() {
+        this.manager = null;
+    }
+
+    public void assignJobDuty(String jobDuty) {
+        this.jobDuty = jobDuty;
+    }
+
+    public void changePhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void changeExtension(String extension) {
+        this.extension = extension;
+    }
+
+    public void changeWorkLocation(String workLocation) {
+        this.workLocation = workLocation;
     }
 
     public boolean requiresPasswordChange() {
@@ -115,8 +206,32 @@ public class Employee extends BaseTimeEntity {
         return department;
     }
 
+    public Employee getManager() {
+        return manager;
+    }
+
     public String getPosition() {
         return position;
+    }
+
+    public String getJobDuty() {
+        return jobDuty;
+    }
+
+    public EmploymentType getEmploymentType() {
+        return employmentType;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getExtension() {
+        return extension;
+    }
+
+    public String getWorkLocation() {
+        return workLocation;
     }
 
     public EmployeeRole getRole() {

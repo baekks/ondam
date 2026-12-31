@@ -1,0 +1,42 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.summary {
+  flex: 1;
+  color: var(--color-text-secondary);
+}
+
+.page,
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.page {
+  min-width: 30px;
+}
+
+button.page,
+.arrow {
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page.current {
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}

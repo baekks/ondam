@@ -16,6 +16,7 @@ type AuthState = {
   ) => void
   setToken: (accessToken: string, passwordChangeRequired: boolean) => void
   setPasswordChangeRequired: (value: boolean) => void
+  setEmployee: (employee: EmployeeSummary) => void
   clear: () => void
 }
 
@@ -32,6 +33,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ status: 'authenticated', accessToken, passwordChangeRequired }),
 
   setPasswordChangeRequired: (value) => set({ passwordChangeRequired: value }),
+
+  setEmployee: (employee) => set({ employee }),
 
   clear: () =>
     set({
